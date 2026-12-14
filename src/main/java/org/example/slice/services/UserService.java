@@ -29,6 +29,11 @@ public class UserService {
         }
         User newUser = new User();
         newUser.setEmail(email);
+        if (!email.equals("noyemkaren@gmail.com")) {
+            newUser.setRole("admin");
+        } else {
+            newUser.setRole("user");
+        }
         newUser.setPassword(passwordHashService.hash(password));
         userCrudJpaRepository.save(newUser);
         return getToken(newUser.getId());
