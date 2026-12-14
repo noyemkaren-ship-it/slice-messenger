@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Звонки — Slice</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">Slice</div>
+  <nav><a th:href="@{/}">Главная</a></nav>
+</header>
+
+<main class="calls">
+  <h1>Мои звонки</h1>
+
+  <section class="create">
+    <form id="createForm">
+      <input type="text" name="title" placeholder="Название звонка" required>
+      <button class="btn primary" type="submit">Создать звонок</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Активные</h2>
+    <ul id="callsList" class="call-list"></ul>
+    <p id="empty" class="muted">Пока нет звонков.</p>
+  </section>
+</main>
+
+<script>
+  async function loadCalls() {
+    const res = await fetch('/api/calls');
+    if (!res.ok) { window.location.href = '/login'; return; }
+    const calls = await res.json();
+    const list = document.getElementById('callsList');
+    list.innerHTML = '';
+    document.getElementById('empty').style.display = calls.length ? 'none' : 'block';
+    calls.forEach(c => {
+      const li = document.createElement('li');
+      li.className = 'call-item';
+      li.innerHTML = `
+            <span class="title">${c.title}</span>
+            <span class="meta">участников: ${c.participants.length}</span>
+            <a class="btn" href="/call/${c.callId}">Открыть</a>
+        `;
+      list.appendChild(li);
+    });
+  }
+
+  document.getElementById('createForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const title = e.target.title.value;
+    const res = await fetch('/api/calls', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ title })
+    });
+    if (res.ok) {
+      const call = await res.json();
+      window.location.href = `/call/${call.callId}`;
+    }
+  });
+
+  loadCalls();
+</script>
+</body>
+</html>

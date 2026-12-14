@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Звонок — Slice</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">Slice</div>
+  <nav><a th:href="@{/calls}">Мои звонки</a></nav>
+</header>
+
+<main class="call">
+  <h1 id="callTitle">Звонок</h1>
+
+  <div class="call-room">
+    <div class="participants">
+      <h2>Участники</h2>
+      <ul id="participantsList"></ul>
+    </div>
+
+    <div class="log">
+      <h2>События</h2>
+      <pre id="log"></pre>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="leaveBtn">Покинуть</button>
+    <button class="btn danger" id="endBtn">Завершить</button>
+  </div>
+</main>
+
+<script>
+  const callId = window.location.pathname.split('/').pop();
+  const logEl = document.getElementById('log');
+  const participantsEl = document.getElementById('participantsList');
+
+  function appendLog(msg) {
+    logEl.textContent += `[${new Date().toLocaleTimeString()}] ${msg}\n`;
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  async function loadCall() {
+    const res = await fetch(`/api/calls/${callId}`);
+    if (!res.ok) { window.location.href = '/calls'; return; }
+    const call = await res.json();
+    document.getElementById('callTitle').textContent = call.title;
+    renderParticipants(call.participants);
+  }
+
+  function renderParticipants(participants) {
+    participantsEl.innerHTML = '';
+    participants.forEach(p => {
+      const li = document.createElement('li');
+      li.textContent = `user-${p}`;
+      participantsEl.appendChild(li);
+    });
+  }
+
+  // WebSocket
+  const ws = new WebSocket(`ws://${window.location.host}/ws/call?callId=${callId}`);
+  ws.onopen = () => appendLog('WebSocket подключён');
+  ws.onmessage = (e) => {
+    const msg = JSON.parse(e.data);
+    appendLog(`событие: ${msg.type} от ${msg.fromUserId}`);
+    if (msg.type === 'join' || msg.type === 'joined') loadCall();
+    if (msg.type === 'leave' || msg.type === 'left') loadCall();
+    if (msg.type === 'ended') { appendLog('Звонок завершён'); ws.close(); }
+  };
+  ws.onclose = () => appendLog('WebSocket закрыт');
+  ws.onerror = (e) => appendLog('WebSocket ошибка');
+
+  document.getElementById('leaveBtn').addEventListener('click', async () => {
+    await fetch(`/api/calls/${callId}/leave`, { method: 'POST' });
+    window.location.href = '/calls';
+  });
+
+  document.getElementById('endBtn').addEventListener('click', async () => {
+    await fetch(`/api/calls/${callId}`, { method: 'DELETE' });
+    window.location.href = '/calls';
+  });
+
+  loadCall();
+</script>
+</body>
+</html>

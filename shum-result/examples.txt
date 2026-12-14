@@ -1,0 +1,79 @@
+========================================
+       Примеры кода по библиотекам
+========================================
+
+1. spring-api
+------------------------------------------------------------
+@RestController
+@RequestMapping("/api/hello")
+public class HelloController {
+
+    @GetMapping
+    public Map<String, String> hello(@RequestParam(defaultValue = "world") String name) {
+        return Map.of("message", "Hello, " + name + "!");
+    }
+}
+
+
+2. jwt
+------------------------------------------------------------
+// Класс JwtService генерируется командой:
+//   python3 main.py jwt путь_к_JwtService.java
+
+
+3. thymeleaf
+------------------------------------------------------------
+@Controller
+public class PageController {
+
+    @GetMapping("/")
+    public String index(Model model) {
+        model.addAttribute("title", "Главная");
+        return "index"; // src/main/resources/templates/index.html
+    }
+}
+
+
+4. spring-sql3
+------------------------------------------------------------
+public interface UserRepository extends JpaRepository<User, Long> {
+    Optional<User> findByUsername(String username);
+}
+
+
+5. lombok
+------------------------------------------------------------
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class User {
+    private Long id;
+    private String username;
+}
+
+
+6. security
+------------------------------------------------------------
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        return http
+            .csrf(AbstractHttpConfigurer::disable)
+            .authorizeHttpRequests(a -> a
+                .requestMatchers("/api/auth/**").permitAll()
+                .anyRequest().authenticated())
+            .build();
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+}
+
+

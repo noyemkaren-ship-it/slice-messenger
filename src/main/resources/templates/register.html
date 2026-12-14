@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Регистрация — Slice</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">Slice</div>
+  <nav><a th:href="@{/}">Главная</a></nav>
+</header>
+
+<main class="auth">
+  <h1>Регистрация</h1>
+  <form id="registerForm">
+    <label>Email
+      <input type="email" name="email" required>
+    </label>
+    <label>Пароль
+      <input type="password" name="password" required minlength="8">
+    </label>
+    <button class="btn primary" type="submit">Создать аккаунт</button>
+    <p class="error" id="error"></p>
+  </form>
+  <p class="muted">Уже есть аккаунт? <a th:href="@{/login}">Войти</a></p>
+</main>
+
+<script>
+  document.getElementById('registerForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const body = {
+      email: form.email.value,
+      password: form.password.value
+    };
+    const res = await fetch('/api/register', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(body)
+    });
+    if (res.ok) {
+      window.location.href = '/calls';
+    } else {
+      document.getElementById('error').textContent = 'Не удалось зарегистрироваться';
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+[
+  "spring-api",
+  "jwt",
+  "thymeleaf",
+  "spring-sql3",
+  "lombok",
+  "security"
+]

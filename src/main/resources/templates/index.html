@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Slice — групповые звонки</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="logo">Slice</div>
+    <nav>
+        <a th:href="@{/login}">Войти</a>
+        <a th:href="@{/register}">Регистрация</a>
+    </nav>
+</header>
+
+<main class="hero">
+    <h1>Групповые звонки<br>без лишнего шума</h1>
+    <p>Slice — быстрый и простой способ собрать команду в одном звонке.</p>
+    <div class="actions">
+        <a class="btn primary" th:href="@{/register}">Начать</a>
+        <a class="btn" th:href="@{/login}">У меня уже есть аккаунт</a>
+    </div>
+</main>
+</body>
+</html>

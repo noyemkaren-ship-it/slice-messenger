@@ -1,0 +1,79 @@
+========================================
+       Справка по установленным библиотекам
+========================================
+
+1. spring-api
+   Описание: REST API на Spring Boot (spring-boot-starter-web): контроллеры, JSON, встроенный Tomcat.
+
+   Зависимости:
+     implementation 'org.springframework.boot:spring-boot-starter-web'
+
+   application.properties: (не требуется)
+
+------------------------------------------------------------
+
+2. jwt
+   Описание: JWT-аутентификация (jjwt): генерация и проверка токенов, подпись HS256/RS256.
+
+   Зависимости:
+     implementation 'io.jsonwebtoken:jjwt-api:0.12.6'
+     runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.6'
+     runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.6'
+
+   application.properties: (не требуется)
+
+------------------------------------------------------------
+
+3. thymeleaf
+   Описание: Шаблонизатор Thymeleaf для Spring MVC: серверный рендеринг HTML, естественные шаблоны, интеграция со Spring Boot.
+
+   Зависимости:
+     implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+
+   application.properties:
+     spring.thymeleaf.prefix=classpath:/templates/
+     spring.thymeleaf.suffix=.html
+     spring.thymeleaf.mode=HTML
+     spring.thymeleaf.encoding=UTF-8
+     spring.thymeleaf.cache=false
+
+------------------------------------------------------------
+
+4. spring-sql3
+   Описание: Spring Data JPA + SQLite: работа с БД через репозитории, Hibernate-диалект для SQLite.
+
+   Зависимости:
+     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+     implementation 'org.xerial:sqlite-jdbc:3.47.1.0'
+     implementation 'org.hibernate.orm:hibernate-community-dialects'
+
+   application.properties:
+     spring.datasource.url=jdbc:sqlite:database.db
+     spring.datasource.driver-class-name=org.sqlite.JDBC
+     spring.jpa.database-platform=org.hibernate.community.dialect.SQLiteDialect
+     spring.jpa.hibernate.ddl-auto=update
+     spring.jpa.show-sql=true
+
+------------------------------------------------------------
+
+5. lombok
+   Описание: Lombok: генерация boilerplate-кода на этапе компиляции — @Getter, @Setter, @Builder, @Data, @NoArgsConstructor, @AllArgsConstructor. Не тянет ничего в рантайм.
+
+   Зависимости:
+     compileOnly 'org.projectlombok:lombok'
+     annotationProcessor 'org.projectlombok:lombok'
+
+   application.properties: (не требуется)
+
+------------------------------------------------------------
+
+6. security
+   Описание: Spring Security: аутентификация, авторизация, фильтры, BCrypt, CSRF, OAuth2-клиенты.
+
+   Зависимости:
+     implementation 'org.springframework.boot:spring-boot-starter-security'
+
+   application.properties: (не требуется)
+
+------------------------------------------------------------
+
