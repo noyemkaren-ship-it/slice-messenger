@@ -9,10 +9,9 @@ version = '0.0.1-SNAPSHOT'
 description = 'slice'
 
 java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
-    }
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
 }
+
 
 repositories {
     mavenCentral()
