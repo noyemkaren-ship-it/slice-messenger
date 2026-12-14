@@ -68,6 +68,6 @@ public class UserService {
     }
 
     private String getToken(long id) {
-        return jwtService.extractUsername(String.valueOf(id));
+        return jwtService.generateToken(String.valueOf(id));
     }
 }
